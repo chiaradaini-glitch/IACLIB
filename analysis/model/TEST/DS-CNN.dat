@@ -1,0 +1,147 @@
+network {
+  layer {
+    name: "conv1"
+    type: "Convolution"
+    activation: RELU
+    bottom: "data"
+    top: "conv1_dw"
+    convolution_param {
+      num_output: 64
+      kernel_size: 3
+      stride: 2
+      pad: 1
+    }
+  }
+
+  layer {
+    name: "conv1_dw"
+    type: Convolution
+    activation: RELU
+    bottom: "conv1"
+    top: "conv1_pw"
+    convolution_param {
+      kernel_size: 3
+      stride: 1
+      pad: 1
+    }
+  }
+
+  layer {
+    name: "conv1_pw"
+    type: Convolution
+    activation: RELU
+    bottom: "conv1_dw"
+    top: "conv2_dw"
+    convolution_param {
+      num_output: 64
+      kernel_size: 1
+      stride: 1
+      pad: 0
+    }
+  }
+
+  layer {
+    name: "conv2_dw"
+    type: Convolution
+    activation: RELU
+    bottom: "conv1_pw"
+    top: "conv2_pw"
+    convolution_param {
+      kernel_size: 3
+      stride: 1
+      pad: 1
+    }
+  }
+
+  layer {
+    name: "conv2_pw"
+    type: Convolution
+    activation: RELU
+    bottom: "conv2_dw"
+    top: "conv3_dw"
+    convolution_param {
+      num_output: 64
+      kernel_size: 1
+      stride: 1
+      pad: 0
+    }
+  }
+
+  layer {
+    name: "conv3_dw"
+    type: Convolution
+    activation: RELU
+    bottom: "conv2_pw"
+    top: "conv3_pw"
+    convolution_param {
+      kernel_size: 3
+      stride: 1
+      pad: 1
+    }
+  }
+
+  layer {
+    name: "conv3_pw"
+    type: Convolution
+    activation: RELU
+    bottom: "conv3_dw"
+    top: "conv4_dw"
+    convolution_param {
+      num_output: 64
+      kernel_size: 1
+      stride: 1
+      pad: 0
+    }
+  }
+
+  layer {
+    name: "conv4_dw"
+    type: Convolution
+    activation: RELU
+    bottom: "conv3_pw"
+    top: "conv4_pw"
+    convolution_param {
+      kernel_size: 3
+      stride: 1
+      pad: 1
+    }
+  }
+
+  layer {
+    name: "conv4_pw"
+    type: Convolution
+    activation: RELU
+    bottom: "conv4_dw"
+    top: "global_pool"
+    convolution_param {
+      num_output: 64
+      kernel_size: 1
+      stride: 1
+      pad: 0
+    }
+  }
+
+  layer {
+    name: "global_pool"
+    type: Pooling
+    activation: RELU
+    bottom: "conv4_pw"
+    top: "fc"
+    pooling_param {
+      pool: AVG
+      kernel_size: 2
+      stride: 2
+    }
+  }
+
+  layer {
+    name: "fc"
+    type: InnerProduct
+    activation: SOFTMAX
+    bottom: "global_pool"
+    top: "output"
+    inner_product_param {
+      num_output: 12
+    }
+  }
+}

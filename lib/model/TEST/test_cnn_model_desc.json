@@ -1,0 +1,51 @@
+{
+  "network": {
+    "layers" :[
+      {
+        "name": "conv1",
+        "type": "Convolution",
+        "activation": "RELU",
+        "bottom": "data",
+        "top": "conv1",
+        "granularity": 3,
+        "***force_cuda_threads_conf" :{
+          "numBlocks_x": 1,
+          "numBlocks_y": 1,
+          "numThreadsPerBlock_x": 1,
+          "numThreadsPerBlock_y": 1,
+          "numThreadsPerBlock_z": 1
+        },
+        "param" :{
+          "num_output": 2,
+          "kernel_size": 3,
+          "stride": 1,
+          "pad": 0
+        }
+      },
+      {
+        "name": "pool1",
+        "type": "Pooling",
+        "activation": "RELU",
+        "bottom": "conv1",
+        "top": "fc1",
+        "granularity": 2,
+        "param" :{
+          "pool": "MAX",
+          "kernel_size": 2,
+          "stride": 1
+        }
+      },
+      {
+        "name": "fc1",
+        "type": "InnerProduct",
+        "activation": "SOFTMAX",
+        "bottom": "pool1",
+        "top": "output",
+        "granularity": 1,
+        "param" :{
+          "num_output": 2
+        }
+      }
+    ]
+  }
+}

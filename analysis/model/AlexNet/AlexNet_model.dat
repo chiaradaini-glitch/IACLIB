@@ -1,0 +1,132 @@
+network {
+  layer {
+    name: "conv1"
+    type: "Convolution"
+    bottom: "data"
+    top: "pool1"
+    convolution_param {
+      num_output: 96
+      kernel_size: 11
+      stride: 4
+      pad: 0
+    }
+  }
+  
+  layer {
+    name: "pool1"
+    type: "Pooling"
+    bottom: "pool1"
+    top: "conv2"
+    pooling_param {
+      pool: MAX
+      kernel_size: 3
+      stride: 2
+    }
+  }
+
+  layer {
+    name: "conv2"
+    type: "Convolution"
+    bottom: "conv2"
+    top: "pool2"
+    convolution_param {
+      num_output: 256
+      kernel_size: 5
+      stride: 1
+      pad: 2
+    }
+  }
+
+  layer {
+    name: "pool2"
+    type: "Pooling"
+    bottom: "pool2"
+    top: "conv3"
+    pooling_param {
+      pool: MAX
+      kernel_size: 3
+      stride: 2
+    }
+  }
+
+  layer {
+    name: "conv3"
+    type: "Convolution"
+    bottom: "conv3"
+    top: "conv4"
+    convolution_param {
+      num_output: 384
+      kernel_size: 3
+      stride: 1
+      pad: 1
+    }
+  }
+
+  layer {
+    name: "conv4"
+    type: "Convolution"
+    bottom: "conv4"
+    top: "conv5"
+    convolution_param {
+      num_output: 384
+      kernel_size: 3
+      stride: 1
+      pad: 1
+    }
+  }
+
+  layer {
+    name: "conv5"
+    type: "Convolution"
+    bottom: "conv5"
+    top: "pool3"
+    convolution_param {
+      num_output: 256
+      kernel_size: 3
+      stride: 1
+      pad: 1
+    }
+  }
+
+  layer {
+    name: "pool3"
+    type: "Pooling"
+    bottom: "pool3"
+    top: "fc1"
+    pooling_param {
+      pool: MAX
+      kernel_size: 3
+      stride: 2
+    }
+  }
+
+  layer {
+    name: "fc1"
+    type: "InnerProduct"
+    bottom: "fc1"
+    top: "fc2"
+    inner_product_param {
+      num_output: 4096
+    }
+  }
+
+  layer {
+    name: "fc2"
+    type: "InnerProduct"
+    bottom: "fc2"
+    top: "fc3"
+    inner_product_param {
+      num_output: 4096
+    }
+  }
+
+  layer {
+    name: "fc3"
+    type: "InnerProduct"
+    bottom: "fc3"
+    top: "output"
+    inner_product_param {
+      num_output: 1000
+    }
+  }
+}

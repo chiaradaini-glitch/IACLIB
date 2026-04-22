@@ -1,0 +1,41 @@
+{
+  "network": {
+    "layers" :[
+      {
+        "name": "conv1",
+        "type": "Convolution",
+        "activation": "RELU",
+        "bottom": "data",
+        "top": "conv1",
+        "param" :{
+          "num_output": 2,
+          "kernel_size": 2,
+          "stride": 1,
+          "pad": 0
+        }
+      },
+      {
+        "name": "pool1",
+        "type": "Pooling",
+        "activation": "RELU",
+        "bottom": "conv1",
+        "top": "fc1",
+        "param" :{
+          "pool": "AVG",
+          "kernel_size": 2,
+          "stride": 1
+        }
+      },
+      {
+        "name": "fc1",
+        "type": "InnerProduct",
+        "activation": "SOFTMAX",
+        "bottom": "pool1",
+        "top": "output",
+        "param" :{
+          "num_output": 2
+        }
+      }
+    ]
+  }
+}

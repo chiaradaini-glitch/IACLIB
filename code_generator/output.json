@@ -1,0 +1,152 @@
+{
+    "tasks": [
+        {
+            "core": 3,
+            "deadline": 7000,
+            "first_pixel": 364,
+            "id": 1,
+            "input_size": 420,
+            "last_pixel": 783,
+            "layer_name": "conv1",
+            "layer_type": 0,
+            "offset": 0,
+            "output_size": 378,
+            "period": 7000,
+            "predecessors": [],
+            "wcet": 4158
+        },
+        {
+            "core": 2,
+            "deadline": 7000,
+            "first_pixel": 351,
+            "id": 2,
+            "input_size": 378,
+            "last_pixel": 728,
+            "layer_name": "pool1",
+            "layer_type": 1,
+            "offset": 0,
+            "output_size": 338,
+            "period": 7000,
+            "predecessors": [
+                11,
+                12
+            ],
+            "wcet": 4056
+        },
+        {
+            "core": 5,
+            "deadline": 7000,
+            "first_pixel": 0,
+            "id": 3,
+            "input_size": 420,
+            "last_pixel": 419,
+            "layer_name": "conv1",
+            "layer_type": 0,
+            "offset": 0,
+            "output_size": 378,
+            "period": 7000,
+            "predecessors": [],
+            "wcet": 4158
+        },
+        {
+            "core": 4,
+            "deadline": 7000,
+            "first_pixel": 0,
+            "id": 4,
+            "input_size": 378,
+            "last_pixel": 377,
+            "layer_name": "pool1",
+            "layer_type": 1,
+            "offset": 0,
+            "output_size": 338,
+            "period": 7000,
+            "predecessors": [
+                13
+            ],
+            "wcet": 4056
+        },
+        {
+            "core": 1,
+            "deadline": 7000,
+            "first_pixel": 0,
+            "id": 5,
+            "input_size": 676,
+            "last_pixel": 675,
+            "layer_name": "fc1",
+            "layer_type": 2,
+            "offset": 0,
+            "output_size": 2,
+            "period": 7000,
+            "predecessors": [
+                14,
+                15
+            ],
+            "wcet": 4054
+        },
+        {
+            "core": 1000,
+            "deadline": 7000,
+            "id": 11,
+            "layer_type": 3,
+            "offset": 0,
+            "period": 7000,
+            "predecessors": [
+                3
+            ],
+            "stack_size": 378,
+            "wcet": 0
+        },
+        {
+            "core": 1000,
+            "deadline": 7000,
+            "id": 12,
+            "layer_type": 3,
+            "offset": 0,
+            "period": 7000,
+            "predecessors": [
+                1
+            ],
+            "stack_size": 378,
+            "wcet": 0
+        },
+        {
+            "core": 1000,
+            "deadline": 7000,
+            "id": 13,
+            "layer_type": 3,
+            "offset": 0,
+            "period": 7000,
+            "predecessors": [
+                3
+            ],
+            "stack_size": 378,
+            "wcet": 0
+        },
+        {
+            "core": 1000,
+            "deadline": 7000,
+            "id": 14,
+            "layer_type": 3,
+            "offset": 0,
+            "period": 7000,
+            "predecessors": [
+                4
+            ],
+            "stack_size": 338,
+            "wcet": 0
+        },
+        {
+            "core": 1000,
+            "deadline": 7000,
+            "id": 15,
+            "layer_type": 3,
+            "offset": 0,
+            "period": 7000,
+            "predecessors": [
+                2
+            ],
+            "stack_size": 338,
+            "wcet": 0
+        }
+    ]
+}

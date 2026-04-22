@@ -1,0 +1,12 @@
+platform:
+  core_count: 6       # number of cores
+  mem_per_core: 24000    # the size of scratchpad memory per core (in the aurix tricore the scratch pad momory is 96kbyte, so as the paper i said 24k units)
+  copy_cost: 2        # the cost of copying a batch of memory to memory of size copy_size
+  copy_size: 128      # the size of single copy batch
+  cost_mem_op: 20     # the cost of each copy operation
+  cost_mul_op: 2      # the cost of the multiplication 
+  cost_comp_op: 4      # the cost of the comparison
+  cost_add_op: 1      # the cost of the addition - 6 micro secondi
+  coalesed_block: 10    # size of the coalesed block
+  # deadline: 1000      # deadline
+  # intermediate_deadline: 500    # intermediate deadline

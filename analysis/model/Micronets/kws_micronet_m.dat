@@ -1,0 +1,152 @@
+network {
+  layer {
+    name: "conv1"
+    type: "Convolution"
+    bottom: "data"
+    top: "conv2_dw"
+    convolution_param {
+      num_output: 140
+      kernel_size: 4
+      pad: 2
+      stride: 1
+    }
+  }
+  layer {
+    name: "conv2_dw"
+    type: "Convolution"
+    bottom: "conv1"
+    top: "conv2_pw"
+    convolution_param {
+      num_output: 140
+      kernel_size: 3
+      stride: 2
+      pad: 1
+    }
+  }
+  layer {
+    name: "conv2_pw"
+    type: "Convolution"
+    bottom: "conv2_dw"
+    top: "conv2_pw"
+    convolution_param {
+      num_output: 112
+      kernel_size: 1
+      stride: 1
+      pad:0
+    }
+  }
+  layer {
+    name: "conv3_dw"
+    type: "Convolution"
+    bottom: "conv2_pw"
+    top: "conv3_pw"
+    convolution_param {
+      num_output: 112
+      kernel_size: 3
+      stride: 1
+      pad: 1
+    }
+  }
+  layer {
+    name: "conv3_pw"
+    type: "Convolution"
+    bottom: "conv3_dw"
+    top: "conv4_dw"
+    convolution_param {
+      num_output: 140
+      kernel_size: 3
+            stride: 2
+
+    }
+  }
+  layer {
+    name: "conv4_dw"
+    type: "Convolution"
+    bottom: "conv3_pw"
+    top: "conv4_pw"
+    convolution_param {
+      num_output: 140
+      kernel_size: 3
+      pad: 1
+    }
+  }
+  layer {
+    name: "conv4_pw"
+    type: "Convolution"
+    bottom: "conv4_dw"
+    top: "conv5_dw"
+    convolution_param {
+      num_output: 140
+      kernel_size: 2
+            stride: 1
+
+    }
+  }
+  layer {
+    name: "conv5_dw"
+    type: "Convolution"
+    bottom: "conv4_pw"
+    top: "conv5_pw"
+    convolution_param {
+      num_output: 140
+      kernel_size: 3
+      pad: 1
+      stride: 1
+    }
+  }
+  layer {
+    name: "conv5_pw"
+    type: "Convolution"
+    bottom: "conv5_dw"
+    top: "conv6_dw"
+    convolution_param {
+      num_output: 140
+      kernel_size: 1
+    stride: 1
+
+    }
+  }
+  layer {
+    name: "conv6_dw"
+    type: "Convolution"
+    bottom: "conv5_pw"
+    top: "conv6_pw"
+    convolution_param {
+      num_output: 140
+      kernel_size: 3
+      pad: 1
+      group: 140
+    }
+  }
+  layer {
+    name: "conv6_pw"
+    type: "Convolution"
+    bottom: "conv6_dw"
+    top: "conv6_pw"
+    convolution_param {
+      num_output: 196
+      kernel_size: 1
+      stride: 1
+    }
+  }
+  layer {
+    name: "pool"
+    type: "Pooling"
+    bottom: "conv6_pw"
+    top: "fc"
+    pooling_param {
+      pool: AVG
+      kernel_size: 2
+      stride: 2
+    }
+  }
+  layer {
+    name: "fc"
+    type: "InnerProduct"
+    bottom: "pool"
+    top: "output"
+    inner_product_param {
+      num_output: 12
+    }
+  }
+}

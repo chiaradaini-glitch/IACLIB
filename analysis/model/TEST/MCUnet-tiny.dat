@@ -1,0 +1,143 @@
+network {
+  layer {
+    name: "conv1"
+    type: "Convolution"
+    activation: RELU
+    bottom: "data"
+    top: "conv2"
+    convolution_param {
+      num_output: 16
+      kernel_size: 3
+      stride: 2
+      pad: 1
+    }
+  }
+  layer {
+    name: "conv2"
+    type: "Convolution"
+    activation: RELU
+    bottom: "conv1"
+    top: "conv3"
+    convolution_param {
+      num_output: 16
+      kernel_size: 1
+      stride: 1
+      pad: 1
+    }
+  }
+  layer {
+    name: "conv3"
+    type: "Convolution"
+    activation: RELU
+    bottom: "conv2"
+    top: "conv4"
+    convolution_param {
+      num_output: 32
+      kernel_size: 3
+      stride: 2
+      pad: 1
+    }
+  }
+  layer {
+    name: "conv4"
+    type: "Convolution"
+    activation: RELU
+    bottom: "conv3"
+    top: "conv5"
+    convolution_param {
+      num_output: 32
+      kernel_size: 1
+      stride: 1
+      pad: 1
+    }
+  }
+  layer {
+    name: "conv5"
+    type: "Convolution"
+    activation: RELU
+    bottom: "conv4"
+    top: "conv6"
+    convolution_param {
+      num_output: 64
+      kernel_size: 3
+      stride: 2
+      pad: 1
+    }
+  }
+  layer {
+    name: "conv6"
+    type: "Convolution"
+    activation: RELU
+    bottom: "conv5"
+    top: "conv7"
+    convolution_param {
+      num_output: 64
+      kernel_size: 1
+      stride: 1
+      pad: 1
+    }
+  }
+  layer {
+    name: "conv7"
+    type: "Convolution"
+    activation: RELU
+    bottom: "conv6"
+    top: "conv8"
+    convolution_param {
+      num_output: 96
+      kernel_size: 3
+      stride: 2
+      pad: 1
+    }
+  }
+  layer {
+    name: "conv8"
+    type: "Convolution"
+    activation: RELU
+    bottom: "conv7"
+    top: "conv9"
+    convolution_param {
+      num_output: 96
+      kernel_size: 1
+      stride: 1
+      pad: 1
+    }
+  }
+  layer {
+    name: "conv9"
+    type: "Convolution"
+    activation: RELU
+    bottom: "conv8"
+    top: "pool1"
+    convolution_param {
+      num_output: 128
+      kernel_size: 3
+      stride: 2
+      pad: 1
+    }
+  }
+  layer {
+    name: "pool1"
+    type: "Pooling"
+    activation: RELU
+    bottom: "conv9"
+    top: "fc1"
+    pooling_param {
+      pool: MAX
+      kernel_size: 2
+      stride: 2
+    }
+  }
+layer {
+    name: "fc1"
+    type: "InnerProduct"
+    activation: SOFTMAX
+    bottom: "pool1" 
+    top: "output"
+    inner_product_param {
+      num_output: 128
+    }
+}
+
+}
+

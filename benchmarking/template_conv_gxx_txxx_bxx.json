@@ -1,0 +1,27 @@
+{
+  "network": {
+    "layers" :[
+      {
+        "name": "conv1",
+        "type": "Convolution",
+        "activation": "RELU",
+        "bottom": "data",
+        "top": "conv1",
+        "granularity": 2,
+        "force_cuda_threads_conf" :{
+          "numBlocks_x": 1,
+          "numBlocks_y": 1,
+          "numThreadsPerBlock_x": 32,
+          "numThreadsPerBlock_y": 1,
+          "numThreadsPerBlock_z": 1
+        },
+        "param" :{
+          "num_output": 2,
+          "kernel_size": 3,
+          "stride": 1,
+          "pad": 0
+        }
+      }
+    ]
+  }
+}
